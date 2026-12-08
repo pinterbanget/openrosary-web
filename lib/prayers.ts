@@ -2,7 +2,7 @@
 export type Language = 'en' | 'id';
 export type PrayerLanguage = Language | 'la';
 
-export interface LanguageOption {
+interface LanguageOption {
     code: Language;
     label: string;
     nativeLabel: string;
@@ -13,20 +13,8 @@ export const AVAILABLE_LANGUAGES: LanguageOption[] = [
     { code: 'id', label: 'Indonesian', nativeLabel: 'ID' },
 ];
 
-export interface PrayerLanguageOption {
-    code: PrayerLanguage;
-    label: string;
-    nativeLabel: string;
-}
-
-export const AVAILABLE_PRAYER_LANGUAGES: PrayerLanguageOption[] = [
-    { code: 'en', label: 'English', nativeLabel: 'EN' },
-    { code: 'id', label: 'Indonesian', nativeLabel: 'ID' },
-    { code: 'la', label: 'Latin', nativeLabel: 'LA' },
-];
-
 // Common Prayers - English (1:1 from Android app)
-export const PRAYERS_EN = {
+const PRAYERS_EN = {
     signOfCross: "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.",
 
     apostlesCreed: "I believe in God, the Father Almighty, Creator of Heaven and earth; and in Jesus Christ, His only Son, our Lord; Who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried. He descended into Hell; the third day He arose again from the dead; He ascended into Heaven, and is seated at the right hand of God, the Father Almighty; from thence He shall come to judge the living and the dead. I believe in the Holy Spirit, the Holy Catholic Church, the communion of Saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.",
@@ -51,7 +39,7 @@ export const PRAYERS_EN = {
 };
 
 // Common Prayers - Indonesian (1:1 from Android app)
-export const PRAYERS_ID = {
+const PRAYERS_ID = {
     signOfCross: "Dalam nama Bapa, dan Putra, dan Roh Kudus. Amin.",
 
     apostlesCreed: "Aku percaya akan Allah, Bapa yang mahakuasa, Pencipta langit dan bumi; dan akan Yesus Kristus, Putra-Nya yang tunggal, Tuhan kita; yang dikandung dari Roh Kudus, dilahirkan oleh Perawan Maria; yang menderita sengsara dalam pemerintahan Pontius Pilatus, disalibkan, wafat dan dimakamkan; yang turun ke tempat penantian, pada hari ketiga bangkit dari antara orang mati; yang naik ke surga, duduk di sebelah kanan Allah Bapa yang mahakuasa; dari situ Ia akan datang mengadili orang yang hidup dan yang mati. Aku percaya akan Roh Kudus, Gereja Katolik yang kudus, persekutuan para kudus, pengampunan dosa, kebangkitan badan, kehidupan kekal. Amin.",
@@ -80,7 +68,7 @@ export const PRAYERS_ID = {
 // quotidianum, Hevae, O mi Iesu / libera nos ab igne inferni Fatima,
 // "Pro augmento fidei/spei/caritatis" intros, merged V/R versicle. Kept in
 // sync with Android values/prayers.xml + values-in/prayers.xml Latin strings.
-export const PRAYERS_LA = {
+const PRAYERS_LA = {
     signOfCross: "In nomine Patris, et Filii, et Spiritus Sancti. Amen.",
 
     apostlesCreed: "Credo in Deum, Patrem omnipotentem, Creatorem caeli et terrae. Et in Iesum Christum, Filium Eius unicum, Dominum nostrum, qui conceptus est de Spiritu Sancto, natus ex Maria Virgine, passus sub Pontio Pilato, crucifixus, mortuus, et sepultus, descendit ad inferos, tertia die resurrexit a mortuis, ascendit ad caelos, sedet ad dexteram Dei Patris omnipotentis, inde venturus est iudicare vivos et mortuos. Credo in Spiritum Sanctum, sanctam Ecclesiam catholicam, sanctorum communionem, remissionem peccatorum, carnis resurrectionem, vitam aeternam. Amen.",
@@ -105,7 +93,7 @@ export const PRAYERS_LA = {
 };
 
 // Prayer Titles - English
-export const PRAYER_TITLES_EN = {
+const PRAYER_TITLES_EN = {
     signOfCross: "Sign of the Cross",
     apostlesCreed: "Apostles' Creed",
     ourFather: "Our Father",
@@ -120,7 +108,7 @@ export const PRAYER_TITLES_EN = {
 };
 
 // Prayer Titles - Indonesian (1:1 from Android app)
-export const PRAYER_TITLES_ID = {
+const PRAYER_TITLES_ID = {
     signOfCross: "Tanda Salib",
     apostlesCreed: "Syahadat Para Rasul",
     ourFather: "Bapa Kami",
@@ -134,7 +122,7 @@ export const PRAYER_TITLES_ID = {
     rosaryPrayer: "Doa Penutup Rosario",
 };
 
-export const PRAYER_TITLES_LA = {
+const PRAYER_TITLES_LA = {
     signOfCross: "Signum Crucis",
     apostlesCreed: "Symbolum Apostolorum",
     ourFather: "Pater Noster",
@@ -161,10 +149,6 @@ export function getPrayerTitles(lang: PrayerLanguage = 'en') {
     if (lang === 'la') return PRAYER_TITLES_LA;
     return PRAYER_TITLES_EN;
 }
-
-// Backward compatibility - default to English
-export const PRAYERS = PRAYERS_EN;
-export const PRAYER_TITLES = PRAYER_TITLES_EN;
 
 // Mysteries - English
 interface Mystery {
