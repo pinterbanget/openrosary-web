@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "check:suppressions": "node scripts/check-suppressions.mjs",
-    "check": "npm run typecheck && npm run check:suppressions"
+    "check": "npm run typecheck && npm run check:suppressions",
+    "test": "tsx --test lib/*.test.ts"
   },
   "dependencies": {
     "next": "16.1.6",
@@ -21,6 +22,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }
