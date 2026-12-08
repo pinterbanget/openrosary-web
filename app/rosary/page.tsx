@@ -103,7 +103,6 @@ function RosaryContent() {
             updateUIFromState(state);
             return state;
         });
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [mysteryParam, devotionParam, langParam, prayerLangParam]);
 
     // Handle language change from dropdown

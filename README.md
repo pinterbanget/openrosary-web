@@ -15,7 +15,7 @@ The Android app landing page is available at `/app`. The existing browser prayer
 
 The landing page follows ryanson.id’s font stack: Google Sans, Google Sans Text, and a bundled DM Sans fallback. Headings and the wordmark use weight 700, body and navigation text use 400, and action labels use 600. This font is scoped to `/app`; the browser prayer tool keeps its existing typography. Blue/navy light and dark colour tokens remain shared with the app. Phone frames contain real screenshots. Keyboard focus, a skip link, and native FAQ disclosures support navigation without a mouse.
 
-Production is deployed by the existing **Workers Builds: openrosary-web** GitHub integration when `main` is updated. Run `npm run build` and `npx tsc --noEmit` before publishing. Do not run a production build while the development server is using the same output directory.
+Production is deployed by the existing **Workers Builds: openrosary-web** GitHub integration when `main` is updated. Run `npm run check` and `npm run build` before publishing; the `check` workflow runs the same commands on every PR. Do not run a production build while the development server is using the same output directory.
 
 The site lets you pick a set of mysteries, step through the rosary prayer by prayer, and read a Scripture passage for each decade. It is designed for phone use as well as desktop, with keyboard and swipe navigation.
 
