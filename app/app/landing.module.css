@@ -6,6 +6,7 @@
   --section-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   --section-gap: clamp(32px, 6vw, 72px);
   min-height: 100vh;
+  min-height: 100dvh;
   color: var(--text);
   background: var(--bg);
   font-family:

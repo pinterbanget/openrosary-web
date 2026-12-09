@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #08111f;
   --panel: #101b2e;
   --muted: #b5c2d4;
@@ -36,6 +37,7 @@ body {
 /* Hero / Home Page */
 .hero {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
 }
@@ -45,7 +47,8 @@ body {
 }
 
 .site-title {
-  font-size: clamp(38px, 9vw, 88px);
+  text-wrap: balance;
+  font-size: clamp(2.375rem, 9vw, 5.5rem);
   margin: 0 0 8px;
   color: var(--accent);
   letter-spacing: -2px;
@@ -61,12 +64,12 @@ body {
 .tagline {
   color: var(--muted);
   margin: 0 0 18px;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .hint {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.8125rem;
   margin-top: 16px;
 }
 
@@ -90,9 +93,9 @@ body {
   border-radius: 6px;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.03);
-  transition: all 0.18s;
+  transition: color 0.18s, border-color 0.18s, background-color 0.18s, box-shadow 0.18s;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .mystery-btn:hover {
@@ -103,7 +106,7 @@ body {
 
 .others-title {
   color: var(--accent);
-  font-size: clamp(28px, 6vw, 52px);
+  font-size: clamp(1.75rem, 6vw, 3.25rem);
   margin: 24px 0 8px;
   letter-spacing: -1px;
 }
@@ -134,7 +137,7 @@ body {
 
 .devotion-btn strong {
   color: var(--accent);
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .devotion-btn span,
@@ -144,12 +147,13 @@ body {
 }
 
 .devotion-btn small {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 /* Rosary Page - matching Android app layout */
 .rosary-page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -168,7 +172,7 @@ body {
   display: inline-block;
   color: var(--muted);
   text-decoration: none;
-  font-size: 13px;
+  font-size: 0.8125rem;
   transition: color 0.2s;
 }
 
@@ -192,9 +196,9 @@ body {
   padding: 6px 12px;
   border-radius: 4px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 0.75rem;
   cursor: pointer;
-  transition: all 0.18s;
+  transition: color 0.18s, border-color 0.18s, background-color 0.18s, box-shadow 0.18s;
   appearance: none;
   -webkit-appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239aa6b2' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
@@ -217,7 +221,7 @@ body {
 
 /* Mystery Title - top, centered, large */
 .mystery-title {
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 700;
   text-align: center;
   color: var(--accent);
@@ -227,7 +231,7 @@ body {
 
 /* Prayer Label - centered, medium */
 .prayer-label {
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 700;
   text-align: center;
   margin-bottom: 16px;
@@ -239,6 +243,7 @@ body {
   flex: 1;
   min-height: 200px;
   max-height: calc(100vh - 380px);
+  max-height: calc(100dvh - 380px);
   overflow-y: auto;
   background: var(--panel);
   border-radius: 10px;
@@ -256,7 +261,7 @@ body {
 }
 
 .prayer-text {
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   white-space: pre-line;
   color: var(--text);
@@ -285,7 +290,7 @@ body {
 .progress-text {
   display: block;
   text-align: center;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
   margin-top: 8px;
 }
@@ -294,7 +299,7 @@ body {
 .instructions {
   text-align: center;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.8125rem;
   padding: 16px;
 }
 
@@ -327,7 +332,7 @@ body {
 .modal h3 {
   margin: 0 0 12px;
   color: var(--accent);
-  font-size: 24px;
+  font-size: 1.5rem;
 }
 
 .modal h3::after {
@@ -338,7 +343,7 @@ body {
 
 .modal .muted {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
   margin-bottom: 24px;
   line-height: 1.5;
 }
@@ -351,9 +356,9 @@ body {
   padding: 12px;
   border-radius: 6px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 0.875rem;
   cursor: pointer;
-  transition: all 0.18s;
+  transition: color 0.18s, border-color 0.18s, background-color 0.18s, box-shadow 0.18s;
 }
 
 .modal button:hover {
@@ -380,7 +385,7 @@ body {
   color: var(--muted);
   padding: 7px 10px;
   font: inherit;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -400,10 +405,10 @@ body {
   box-shadow: 0 16px 36px rgba(1, 8, 20, .2);
 }
 .language-select-wrapper { display: flex; }
-.language-select { width: 100%; border: 1px solid var(--glass); border-radius: 8px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; padding: 6px 10px; cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239aa6b2' d='M6 8L2 4h8z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; padding-right: 28px; transition: border-color .18s ease, color .18s ease; }
+.language-select { width: 100%; border: 1px solid var(--glass); border-radius: 8px; background: transparent; color: var(--muted); font: inherit; font-size: 0.8125rem; padding: 6px 10px; cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239aa6b2' d='M6 8L2 4h8z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; padding-right: 28px; transition: border-color .18s ease, color .18s ease; }
 .language-select:hover, .language-select:focus { border-color: var(--accent); color: var(--accent); outline: none; }
 .language-select option { background: var(--panel); color: var(--text); }
-.language-latin-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--glass); padding-top: 10px; color: var(--muted); font-size: 13px; cursor: pointer; }
+.language-latin-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--glass); padding-top: 10px; color: var(--muted); font-size: 0.8125rem; cursor: pointer; }
 .language-latin-option input { position: absolute; opacity: 0; pointer-events: none; }
 .language-latin-switch { width: 34px; height: 20px; padding: 2px; border: 1px solid var(--glass); border-radius: 999px; background: rgba(255, 255, 255, .08); transition: background .18s ease, border-color .18s ease; }
 .language-latin-switch span { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--text); transition: transform .18s ease, background .18s ease; }
@@ -418,13 +423,14 @@ body {
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @media (prefers-color-scheme: light) {
-  :root { --bg: #f5f8fc; --panel: #ffffff; --muted: #52657d; --accent: #1769b0; --glass: rgba(23, 105, 176, 0.1); --text: #10233b; }
+  :root { color-scheme: light; --bg: #f5f8fc; --panel: #ffffff; --muted: #52657d; --accent: #1769b0; --glass: rgba(23, 105, 176, 0.1); --text: #10233b; }
   .lang-dropdown option { background: var(--panel); color: var(--text); }
   .modal { background: var(--panel); }
 }
 
 /* OpenRosary keeps its controls familiar, but uses the shared readable scale. */
 :root[data-theme='dark'] {
+  color-scheme: dark;
   --bg: #08111f;
   --panel: #101b2e;
   --muted: #b5c2d4;
@@ -434,6 +440,7 @@ body {
 }
 
 :root[data-theme='light'] {
+  color-scheme: light;
   --bg: #f5f8fc;
   --panel: #ffffff;
   --muted: #52657d;
@@ -453,7 +460,7 @@ body {
   color: var(--muted);
   padding: 7px 10px;
   font: inherit;
-  font-size: 14px;
+  font-size: 0.875rem;
   cursor: pointer;
 }
 
@@ -483,36 +490,37 @@ body, .theme-toggle, .language-menu-trigger, .language-menu-panel, .language-cho
 
 .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
 .site-title::after { content: none; }
-.tagline { font-size: 20px; }
-.hint { font-size: 15px; }
-.mystery-btn { font-size: 16px; }
-.others-title { font-size: clamp(31px, 6vw, 56px); }
-.devotion-btn strong { font-size: 18px; }
-.devotion-btn span { font-size: 16px; }
-.back-link, .lang-dropdown { font-size: 14px; }
-.mystery-title { font-size: 27px; }
-.prayer-label { font-size: 22px; }
-.prayer-text { font-size: 18px; line-height: 1.7; }
-.progress-text { font-size: 14px; }
-.instructions { font-size: 14px; }
+.tagline { font-size: 1.25rem; }
+.hint { font-size: 0.9375rem; }
+.mystery-btn { font-size: 1rem; }
+.others-title { font-size: clamp(1.9375rem, 6vw, 3.5rem); }
+.devotion-btn strong { font-size: 1.125rem; }
+.devotion-btn span { font-size: 1rem; }
+.back-link, .lang-dropdown { font-size: 0.875rem; }
+.mystery-title { font-size: 1.6875rem; }
+.prayer-label { font-size: 1.375rem; }
+.prayer-text { font-size: 1.125rem; line-height: 1.7; }
+.progress-text { font-size: 0.875rem; }
+.instructions { font-size: 0.875rem; }
 
 @media (max-width: 640px) {
   .theme-toggle { top: 14px; right: 14px; }
-  .tagline { font-size: 18px; }
-  .hint, .mystery-btn { font-size: 15px; }
-  .mystery-title { font-size: 23px; }
-  .prayer-label { font-size: 18px; }
-  .prayer-text { font-size: 16px; }
+  .tagline { font-size: 1.125rem; }
+  .hint, .mystery-btn { font-size: 0.9375rem; }
+  .mystery-title { font-size: 1.4375rem; }
+  .prayer-label { font-size: 1.125rem; }
+  .prayer-text { font-size: 1rem; }
 }
 
 /* Loading */
 .loading {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 /* Reveal animation */
@@ -552,7 +560,7 @@ body, .theme-toggle, .language-menu-trigger, .language-menu-panel, .language-cho
   }
 
   .site-title {
-    font-size: 42px;
+    font-size: 2.625rem;
   }
 
   .mysteries-grid {
@@ -568,7 +576,7 @@ body, .theme-toggle, .language-menu-trigger, .language-menu-panel, .language-cho
   }
 
   .mystery-title {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
 
   .rosary-header {
@@ -576,7 +584,7 @@ body, .theme-toggle, .language-menu-trigger, .language-menu-panel, .language-cho
   }
 
   .prayer-label {
-    font-size: 16px;
+    font-size: 1rem;
   }
 
   .prayer-container {
@@ -584,15 +592,15 @@ body, .theme-toggle, .language-menu-trigger, .language-menu-panel, .language-cho
   }
 
   .prayer-text {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 }
 
 /* Mobile overrides belong last: they must win over the legacy compact scale. */
 @media (max-width: 640px) {
-  .site-title { font-size: 46px; }
-  .mystery-title { font-size: 23px; }
-  .prayer-label { font-size: 19px; }
-  .prayer-text { font-size: 17px; line-height: 1.7; }
-  .progress-text, .instructions { font-size: 14px; }
+  .site-title { font-size: 2.875rem; }
+  .mystery-title { font-size: 1.4375rem; }
+  .prayer-label { font-size: 1.1875rem; }
+  .prayer-text { font-size: 1.0625rem; line-height: 1.7; }
+  .progress-text, .instructions { font-size: 0.875rem; }
 }
