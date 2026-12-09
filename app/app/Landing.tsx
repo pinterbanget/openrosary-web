@@ -62,6 +62,8 @@ function PhoneFrame({ caption, theme }: { caption: string; theme: Theme }) {
             width={1080}
             height={2220}
             alt={imageAlt}
+            fetchPriority="high"
+            decoding="async"
           />
         </div>
       </div>
@@ -314,6 +316,7 @@ export default function Landing() {
                     height={2220}
                     alt="OpenRosary welcome screen in English with four prayer mysteries"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <figcaption>
@@ -328,6 +331,7 @@ export default function Landing() {
                     height={2220}
                     alt="OpenRosary prayer screen with Latin prayers in AMOLED dark mode"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <figcaption>Latin prayers · AMOLED dark theme</figcaption>
