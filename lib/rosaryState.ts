@@ -1,11 +1,10 @@
 import { getPrayers, getPrayerTitles, getMysteries, getMysteryTypeName, type MysteryType, type Language, type PrayerLanguage } from './prayers';
 
-// Rosary stages
-export const STAGE_INTRO = 0;
-export const STAGE_FIRST_PRAYERS = 1;
-export const STAGE_DECADE = 2;
-export const STAGE_CONCLUSION = 3;
-export const STAGE_COMPLETE = 4;
+const STAGE_INTRO = 0;
+const STAGE_FIRST_PRAYERS = 1;
+const STAGE_DECADE = 2;
+const STAGE_CONCLUSION = 3;
+const STAGE_COMPLETE = 4;
 
 export class RosaryState {
     private stage: number;
@@ -48,7 +47,6 @@ export class RosaryState {
         return this.mysteryType;
     }
 
-    // Set language
     setLanguage(lang: Language) {
         const hadIndonesianOpeningGloryBe = this.usesIndonesianOpeningGloryBe();
         this.language = lang;
@@ -215,7 +213,6 @@ export class RosaryState {
         return false;
     }
 
-    // Get current prayer text - always use this to get prayer content
     getCurrentPrayerText(): string {
         const PRAYERS = getPrayers(this.prayerLanguage);
 
@@ -314,7 +311,6 @@ export class RosaryState {
         }
     }
 
-    // Get current mystery title (when in a decade)
     getCurrentMysteryTitle(): string {
         if (this.stage === STAGE_DECADE && this.mysteryIndex < 5) {
             const mysteries = getMysteries(this.mysteryType, this.language);
@@ -361,12 +357,10 @@ export class RosaryState {
         return 2 + this.getFirstPrayersLength() + (5 * 14) + 3;
     }
 
-    // Check if complete
     isComplete(): boolean {
         return this.complete;
     }
 
-    // Get mystery type
     getMysteryType(): string {
         return getMysteryTypeName(this.mysteryType, this.language);
     }

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { AVAILABLE_LANGUAGES, getSuggestedMysteryForToday, type Language, type MysteryType } from '@/lib/prayers';
+import { getSuggestedMysteryForToday, type Language, type MysteryType } from '@/lib/prayers';
 import ThemeToggle from './ThemeToggle';
 import LanguageMenu from './LanguageMenu';
 
