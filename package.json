@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "check:suppressions": "node scripts/check-suppressions.mjs",
+    "check": "npm run typecheck && npm run check:suppressions"
   },
   "dependencies": {
     "next": "16.1.6",
