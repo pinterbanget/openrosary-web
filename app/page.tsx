@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { getSuggestedMysteryForToday, type Language, type MysteryType } from '@/lib/prayers';
+import { MYSTERY_TYPES, getMysteryTypeName, getSuggestedMysteryForToday, type Language, type MysteryType } from '@/lib/prayers';
 import ThemeToggle from './ThemeToggle';
 import LanguageMenu from './LanguageMenu';
 
@@ -35,12 +35,7 @@ export default function Home() {
     window.localStorage.setItem('openrosary-language', nextLanguage);
   };
 
-  const mysteries: { type: MysteryType; label: string; labelId: string }[] = [
-    { type: 'joyful', label: 'joyful', labelId: 'gembira' },
-    { type: 'luminous', label: 'luminous', labelId: 'terang' },
-    { type: 'sorrowful', label: 'sorrowful', labelId: 'sedih' },
-    { type: 'glorious', label: 'glorious', labelId: 'mulia' },
-  ];
+  const mysteries = MYSTERY_TYPES.map((type) => ({ type, label: type, labelId: getMysteryTypeName(type, 'id').toLowerCase() }));
 
   const rosaryHref = (mystery: MysteryType) => {
     const params = new URLSearchParams({ mystery });

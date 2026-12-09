@@ -3,17 +3,17 @@
 import { useEffect, useState, useRef, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { RosaryState } from '@/lib/rosaryState';
-import { DevotionState, DEVOTION_TYPES, type DevotionType } from '@/lib/devotionState';
+import { DevotionState, parseDevotionType } from '@/lib/devotionState';
 import { singleVibrate, tripleVibrate, doubleVibrate } from '@/lib/vibration';
-import { AVAILABLE_LANGUAGES, type MysteryType, type Language, type PrayerLanguage } from '@/lib/prayers';
+import { AVAILABLE_LANGUAGES, parseMysteryType, type Language, type PrayerLanguage } from '@/lib/prayers';
 
 function RosaryContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
-    const mysteryParam = searchParams.get('mystery') as MysteryType | null;
-    const devotionParam = searchParams.get('devotion') as DevotionType | null;
-    const langParam = searchParams.get('lang') as Language | null;
-    const prayerLangParam = searchParams.get('prayers') as PrayerLanguage | null;
+    const mysteryParam = parseMysteryType(searchParams.get('mystery'));
+    const devotionParam = parseDevotionType(searchParams.get('devotion'));
+    const langParam = searchParams.get('lang');
+    const prayerLangParam = searchParams.get('prayers');
 
     const [rosaryState, setRosaryState] = useState<RosaryState | DevotionState | null>(null);
     const [prayerText, setPrayerText] = useState('');
@@ -72,9 +72,7 @@ function RosaryContent() {
 
     // Initialize rosary state
     useEffect(() => {
-        const isMystery = mysteryParam && ['joyful', 'luminous', 'sorrowful', 'glorious'].includes(mysteryParam);
-        const isDevotion = devotionParam && DEVOTION_TYPES.includes(devotionParam);
-        if (!isMystery && !isDevotion) {
+        if (!mysteryParam && !devotionParam) {
             router.push('/');
             return;
         }
@@ -96,9 +94,9 @@ function RosaryContent() {
                 return currentState;
             }
 
-            const state = isDevotion
+            const state = devotionParam
                 ? new DevotionState(devotionParam, lang, prayerLang)
-                : new RosaryState(mysteryParam as MysteryType, lang, prayerLang);
+                : new RosaryState(mysteryParam!, lang, prayerLang);
             // State starts at prayerCount=0 which is the first prayer - no need to advance
             updateUIFromState(state);
             return state;

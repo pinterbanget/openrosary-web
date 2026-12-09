@@ -1,8 +1,11 @@
 import { getPrayers, type Language, type PrayerLanguage } from './prayers';
 
-export type DevotionType = 'our-father-77' | 'divine-mercy' | 'seven-sorrows' | 'franciscan-crown';
+export const DEVOTION_TYPES = ['our-father-77', 'divine-mercy', 'seven-sorrows', 'franciscan-crown'] as const;
+export type DevotionType = (typeof DEVOTION_TYPES)[number];
 
-export const DEVOTION_TYPES: DevotionType[] = ['our-father-77', 'divine-mercy', 'seven-sorrows', 'franciscan-crown'];
+export function parseDevotionType(value: string | null): DevotionType | null {
+    return DEVOTION_TYPES.find((type) => type === value) ?? null;
+}
 
 interface DevotionStep {
     label: string;

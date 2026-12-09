@@ -341,7 +341,12 @@ const GLORIOUS_MYSTERIES_ID: Mystery[] = [
     }
 ];
 
-export type MysteryType = 'joyful' | 'luminous' | 'sorrowful' | 'glorious';
+export const MYSTERY_TYPES = ['joyful', 'luminous', 'sorrowful', 'glorious'] as const;
+export type MysteryType = (typeof MYSTERY_TYPES)[number];
+
+export function parseMysteryType(value: string | null): MysteryType | null {
+    return MYSTERY_TYPES.find((type) => type === value) ?? null;
+}
 
 export function getMysteries(type: MysteryType, lang: Language = 'en'): Mystery[] {
     if (lang === 'id') {
